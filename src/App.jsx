@@ -147,7 +147,12 @@ function Typewriter({ text, speed = 24 }) {
 }
 
 function PhotoBackdrop() {
-  const photos = ["/images/nada-main.jpg", "/images/nada-1.jpg", "/images/nada-2.jpg", "/images/nada-3.jpg"];
+  const photos = [
+    `${import.meta.env.BASE_URL}images/nada-main.jpg`,
+    `${import.meta.env.BASE_URL}images/nada-1.jpg`,
+    `${import.meta.env.BASE_URL}images/nada-2.jpg`,
+    `${import.meta.env.BASE_URL}images/nada-3.jpg`
+  ];
   return (
     <div className="photo-backdrop" aria-hidden="true">
       {photos.map((photo, index) => (
@@ -282,7 +287,7 @@ export default function App() {
     <main className={`experience experience-step-${step}`}>
       <audio
         ref={audioRef}
-        src="/audio/soft-piano-original.mp3"
+        src={`${import.meta.env.BASE_URL}audio/soft-piano-original.mp3`}
         loop
         preload="auto"
         onEnded={() => setMusicOn(false)}
